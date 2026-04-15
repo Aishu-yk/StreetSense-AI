@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply font-sans bg-brown-50 text-brown-800 transition-colors duration-300;
+  }
+  .dark body {
+    @apply bg-brown-900 text-brown-100;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-brown-800/70 backdrop-blur-md border border-white/20 dark:border-brown-700/30;
+  }
+  .card {
+    @apply bg-white dark:bg-brown-800 rounded-2xl shadow-md border border-brown-100 dark:border-brown-700;
+  }
+  .btn-primary {
+    @apply bg-brown-600 hover:bg-brown-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-brown-100 hover:bg-brown-200 dark:bg-brown-700 dark:hover:bg-brown-600 text-brown-800 dark:text-brown-100 font-semibold px-6 py-2.5 rounded-xl transition-all duration-200;
+  }
+  .btn-gold {
+    @apply bg-gold hover:opacity-90 text-brown-900 font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-95;
+  }
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-brown-200 dark:border-brown-600 bg-white dark:bg-brown-700 text-brown-800 dark:text-brown-100 placeholder-brown-300 dark:placeholder-brown-400 focus:outline-none focus:ring-2 focus:ring-brown-400 dark:focus:ring-brown-500 transition-all;
+  }
+  .badge-pending {
+    @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-progress {
+    @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-resolved {
+    @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-high {
+    @apply bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-medium {
+    @apply bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-low {
+    @apply bg-gray-100 text-gray-700 dark:bg-gray-800/50 dark:text-gray-300 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Leaflet map fix */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 1rem;
+  z-index: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-brown-100 dark:bg-brown-800; }
+::-webkit-scrollbar-thumb { @apply bg-brown-300 dark:bg-brown-600 rounded-full; }
